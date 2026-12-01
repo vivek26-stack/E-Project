@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Alberto Watch Company: watches, repairs and straight advice.">
+<title>Alberto Watch Company</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0c1a3a;
+    --blue: #1c4fd8;
+    --sky: #e0e4ea;
+    --accent: #0b7a6e;
+    --accent-d: #08645a;
+    --bg: #eceef1;
+    --ink: #15192b;
+    --muted: #5b6379;
+    --side: 250px;
+    --head: 'Sora', Arial, sans-serif;
+    --body: 'DM Sans', Arial, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--body);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+    padding-left: var(--side);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ---------- vertical menu (light panel) ---------- */
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--side);
+    background: #fff;
+    border-right: 1px solid #d9dde4;
+    display: flex;
+    flex-direction: column;
+    padding: 26px 16px 22px;
+    z-index: 30;
+    overflow-y: auto;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px 26px;
+  }
+
+  .mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--navy);
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  .mark svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand b {
+    font: 800 1.15rem/1.1 var(--head);
+    color: var(--navy);
+    display: block;
+  }
+
+  .brand span {
+    font-size: .8rem;
+    color: var(--muted);
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: .96rem;
+    color: #33405f;
+    transition: background .2s, color .2s;
+  }
+
+  .menu a::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c3cde6;
+    flex: none;
+  }
+
+  .menu a:hover {
+    background: var(--sky);
+  }
+
+  .menu a.on {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .menu a.on::before {
+    background: #fff;
+  }
+
+  .menu hr {
+    border: 0;
+    border-top: 1px solid #dde1e8;
+    margin: 10px 8px;
+  }
+
+  .side-cta {
+    margin-top: auto;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 14px;
+    padding: 16px;
+  }
+
+  .side-cta p {
+    font-size: .85rem;
+    color: #b9c6ea;
+    margin-bottom: 10px;
+  }
+
+  .side-cta a {
+    display: block;
+    text-align: center;
+    background: var(--accent);
+    padding: 9px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: .9rem;
+  }
+
+  .menu-btn {
+    display: none;
+  }
+
+  /* ---------- shared ---------- */
+  section {
+    padding: 80px 48px;
+  }
+
+  .wrap {
+    max-width: 1060px;
+  }
+
+  h2 {
+    font: 800 clamp(1.8rem, 3.2vw, 2.5rem)/1.15 var(--head);
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .lead {
+    color: var(--muted);
+    max-width: 54ch;
+    margin-bottom: 32px;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    border: 2px solid var(--accent);
+    padding: 12px 24px;
+    font-weight: 700;
+    border-radius: 12px;
+    transition: background .2s, border-color .2s;
+  }
+
+  .btn:hover {
+    background: var(--accent-d);
+    border-color: var(--accent-d);
+  }
+
+  .btn.light {
+    background: transparent;
+    border-color: #ffffff90;
+    margin-left: 8px;
+  }
+
+  .btn.light:hover {
+    background: #fff;
+    color: var(--navy);
+    border-color: #fff;
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    padding: 0;
+    display: flex;
+    align-items: flex-end;
+    color: #fff;
+    background: linear-gradient(180deg, #0c1a3a40, #0c1a3aee 85%), url('https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=1800&q=85') center/cover;
+  }
+
+  .hero-inner {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    padding: 60px 48px 56px;
+    flex-wrap: wrap;
+  }
+
+  .hero h1 {
+    font: 800 clamp(2.5rem, 5.6vw, 4.8rem)/1.02 var(--head);
+    max-width: 12ch;
+    margin-bottom: 18px;
+  }
+
+  .hero p {
+    max-width: 42ch;
+    color: #d5def5;
+    margin-bottom: 26px;
+  }
+
+  .feat {
+    background: #fff;
+    color: var(--ink);
+    border-radius: 18px;
+    padding: 12px;
+    width: 260px;
+  }
+
+  .feat img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+  }
+
+  .feat div {
+    padding: 10px 6px 4px;
+  }
+
+  .feat small {
+    color: var(--accent-d);
+    font-weight: 700;
+  }
+
+  .feat b {
+    display: block;
+    font: 700 1.05rem var(--head);
+    color: var(--navy);
+  }
+
+  .feat span {
+    font-size: .9rem;
+    color: var(--muted);
+  }
+
+  /* ---------- services band ---------- */
+  .band {
+    background: var(--accent);
+    color: #fff;
+    padding: 30px 48px;
+  }
+
+  .band .row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .band h3 {
+    font: 700 1.05rem var(--head);
+    margin-bottom: 2px;
+  }
+
+  .band p {
+    font-size: .92rem;
+    color: #e3f5f2;
+  }
+
+  /* ---------- catalogue: list rows ---------- */
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    border: 1px solid #c9ced8;
+    background: #fff;
+    padding: 7px 16px;
+    border-radius: 10px;
+    font-size: .9rem;
+    transition: .2s;
+  }
+
+  .filter-btn.active,
+  .filter-btn:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+
+  .search {
+    padding: 10px 16px;
+    border: 1px solid #c9ced8;
+    border-radius: 10px;
+    min-width: 230px;
+    background: #fff;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .product {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #d9dde4;
+    transition: border-color .2s;
+  }
+
+  .product:hover {
+    border-color: var(--accent);
+  }
+
+  .product img {
+    width: 100%;
+    height: 100%;
+    min-height: 170px;
+    object-fit: cover;
+    display: block;
+    background: var(--sky);
+  }
+
+  .product-info {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-tag {
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--accent-d);
+  }
+
+  .product h3 {
+    font: 700 1.1rem var(--head);
+    color: var(--navy);
+    margin: 2px 0 4px;
+  }
+
+  .product p {
+    font-size: .88rem;
+    color: var(--muted);
+    flex: 1;
+  }
+
+  .product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    gap: 8px;
+  }
+
+  .price {
+    font-weight: 700;
+    color: var(--blue);
+  }
+
+  .details-btn {
+    border: 0;
+    background: var(--sky);
+    color: var(--blue);
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: .85rem;
+  }
+
+  .details-btn:hover {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .empty {
+    grid-column: 1/-1;
+    color: var(--muted);
+    padding: 26px 0;
+  }
+
+  /* ---------- about ---------- */
+  .about {
+    background: var(--sky);
+  }
+
+  .story {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .pic {
+    position: relative;
+    padding: 0 0 28px 28px;
+  }
+
+  .pic::before {
+    content: "";
+    position: absolute;
+    inset: 28px 28px 0 0;
+    background: var(--accent);
+    border-radius: 20px;
+  }
+
+  .pic img {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    display: block;
+  }
+
+  .story p {
+    color: #454e68;
+    margin-bottom: 14px;
+    max-width: 52ch;
+  }
+
+  /* ---------- technology tabs ---------- */
+  .tech {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  .tech h2 {
+    color: #fff;
+  }
+
+  .tech .lead {
+    color: #b9c6ea;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    border: 1px solid #ffffff40;
+    background: transparent;
+    color: #fff;
+    padding: 9px 20px;
+    border-radius: 10px;
+  }
+
+  .tab[aria-selected="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+
+  .panel {
+    display: none;
+    max-width: 60ch;
+    font-size: 1.1rem;
+    color: #dbe4fb;
+    border-left: 4px solid #3cc2b0;
+    padding-left: 20px;
+  }
+
+  .panel.show {
+    display: block;
+  }
+
+  .panel b {
+    display: block;
+    font: 700 1.4rem var(--head);
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  /* ---------- gallery: columns ---------- */
+  .gallery-grid {
+    columns: 3;
+    column-gap: 14px;
+  }
+
+  /* Three photo shapes so the columns look staggered */
+  .gallery-grid img.tall     { aspect-ratio: 3 / 4; object-fit: cover; }
+  .gallery-grid img.portrait { aspect-ratio: 4 / 5; object-fit: cover; }
+  .gallery-grid img.square   { aspect-ratio: 1;     object-fit: cover; }
+
+  .gallery-grid img {
+    width: 100%;
+    display: block;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    break-inside: avoid;
+  }
+
+  /* ---------- support ---------- */
+  .support {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .support h2 {
+    color: #fff;
+  }
+
+  .support .lead {
+    color: #d3defa;
+  }
+
+  .support-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .support h3 {
+    font: 700 1.2rem var(--head);
+    margin-bottom: 10px;
+  }
+
+  .support p {
+    margin: 8px 0;
+    color: #e3eaff;
+  }
+
+  .support a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .form-card {
+    background: #fff;
+    color: var(--ink);
+    border-radius: 18px;
+    padding: 26px;
+  }
+
+  .form-card h3 {
+    color: var(--navy);
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 12px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #c9ced8;
+    border-radius: 10px;
+    background: var(--bg);
+  }
+
+  .contact-form textarea {
+    min-height: 110px;
+    resize: vertical;
+  }
+
+  .contact-form .btn {
+    justify-self: start;
+  }
+
+  #notice {
+    color: #1d7a43;
+    font-size: .92rem;
+  }
+
+  .small {
+    font-size: .82rem;
+  }
+
+  /* ---------- footer ---------- */
+  footer {
+    background: #08122b;
+    color: #b6c2e3;
+    padding: 50px 48px 28px;
+  }
+
+  .f-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+  }
+
+  footer b {
+    display: block;
+    color: #fff;
+    font: 700 1rem var(--head);
+    margin-bottom: 10px;
+  }
+
+  footer a {
+    display: block;
+    padding: 2px 0;
+    font-size: .92rem;
+  }
+
+  footer a:hover {
+    color: #5fd3c4;
+  }
+
+  footer .copy {
+    border-top: 1px solid #ffffff1a;
+    padding-top: 18px;
+    font-size: .85rem;
+  }
+
+  /* ---------- modal ---------- */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #08122bcc;
+    z-index: 60;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+
+  .modal.show {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #fff;
+    max-width: 760px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    animation: pop .25s ease;
+  }
+
+  .modal-box img {
+    width: 100%;
+    height: 100%;
+    min-height: 330px;
+    object-fit: cover;
+  }
+
+  .modal-copy {
+    padding: 34px 28px;
+    align-self: center;
+  }
+
+  .modal-copy h2 {
+    font-size: 1.7rem;
+  }
+
+  .modal-copy p {
+    color: var(--muted);
+    margin: 10px 0;
+  }
+
+  .close {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    border: 0;
+    background: #fff;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 1.3rem;
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1100px) {
+    .product-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width:860px) {
+    body {
+      padding-left: 0;
+      padding-top: 62px;
+    }
+    body::before {
+      content: "Alberto Watch Company";
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 62px;
+      background: #fff;
+      border-bottom: 1px solid #d9dde4;
+      font: 800 1.05rem/62px var(--head);
+      color: var(--navy);
+      padding-left: 18px;
+      z-index: 25;
+    }
+    .menu-btn {
+      display: block;
+      position: fixed;
+      top: 11px;
+      right: 14px;
+      z-index: 40;
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 18px;
+      font-weight: 700;
+    }
+    .sidebar {
+      width: min(290px, 84vw);
+      transform: translateX(-100%);
+      transition: transform .3s;
+    }
+    .sidebar.open {
+      transform: none;
+    }
+    section {
+      padding: 58px 20px;
+    }
+    .hero {
+      min-height: 560px;
+    }
+    .hero-inner {
+      padding: 40px 20px;
+    }
+    .feat {
+      display: none;
+    }
+    .band {
+      padding: 26px 20px;
+    }
+    .band .row,
+    .story,
+    .support-grid,
+    .f-grid {
+      grid-template-columns: 1fr;
+    }
+    .pic img {
+      height: 280px;
+    }
+    .gallery-grid {
+      columns: 2;
+    }
+    footer {
+      padding: 40px 20px 24px;
+    }
+    .modal-box {
+      grid-template-columns: 1fr;
+      max-height: 90vh;
+      overflow: auto;
+    }
+    .modal-box img {
+      min-height: 0;
+      height: 210px;
+    }
+  }
+
+  @media (max-width:560px) {
+    .product {
+      grid-template-columns: 1fr;
+    }
+    .product img {
+      height: 200px;
+    }
+    .search {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion:reduce) {
+    * {
+      scroll-behavior: auto!important;
+      transition: none!important;
+      animation: none!important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Menu button: only visible on phones -->
+<button class="menu-btn" id="menuBtn" aria-controls="sidebar" aria-expanded="false">Menu</button>
+
+<!-- Vertical menu on the left side -->
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#home" aria-label="Alberto Watch Company home">
+    <span class="mark">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 8v7l5 3" fill="none" stroke="#5fd3c4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span><b>Alberto</b><span>Watch Company</span></span>
+  </a>
+
+  <nav class="menu" id="mainNav" aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a data-filter="All" href="#watches">All watches</a>
+    <a data-filter="Men" href="#watches">Men</a>
+    <a data-filter="Women" href="#watches">Women</a>
+    <a data-filter="Vintage" href="#watches">Vintage</a>
+    <a data-filter="Smartwatch" href="#watches">Smartwatches</a>
+    <a data-filter="Best Seller" href="#watches">Best sellers</a>
+    <hr>
+    <a href="#about">About us</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#support">Customer support</a>
+  </nav>
+
+  <div class="side-cta">
+    <p>Watch stopped or running slow?</p>
+    <a href="#support">Book a repair</a>
+  </div>
+</aside>
+
+<!-- Main page content -->
+<main>
+  <!-- Hero: big photo with headline and a featured watch -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div>
+        <h1>Find a watch you will wear for years.</h1>
+        <p>New, vintage and smart watches, with a repair bench in the same shop.</p>
+        <a class="btn" href="#watches">Shop watches</a>
+        <a class="btn light" href="#support">Book a repair</a>
+      </div>
+      <div class="feat">
+        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=600&q=80" alt="Oyster Classic watch">
+        <div><small>Best seller</small><b>Oyster Classic</b><span>PKR 1,250,000</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services strip -->
+  <div class="band">
+    <div class="row">
+      <div><h3>New and vintage</h3><p>Well-known brands and vintage-style designs.</p></div>
+      <div><h3>Repairs and servicing</h3><p>Maintenance, batteries and restoration.</p></div>
+      <div><h3>Friendly advice</h3><p>Tell us your budget and style. We will suggest a few options.</p></div>
+    </div>
+  </div>
+
+  <!-- Watch collection (filled in by the script at the bottom) -->
+  <section id="watches">
+    <div class="wrap">
+      <h2>The collection</h2>
+      <p class="lead">Choose a category or search by brand or model.</p>
+      <div class="toolbar">
+        <div class="filters">
+          <button class="filter-btn active" data-filter="All">All</button>
+          <button class="filter-btn" data-filter="Men">Men</button>
+          <button class="filter-btn" data-filter="Women">Women</button>
+          <button class="filter-btn" data-filter="Vintage">Vintage</button>
+          <button class="filter-btn" data-filter="Smartwatch">Smartwatch</button>
+          <button class="filter-btn" data-filter="Best Seller">Best sellers</button>
+        </div>
+        <input class="search" id="search" type="search" placeholder="Search watches" aria-label="Search watches">
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- About us -->
+  <section class="about" id="about">
+    <div class="wrap story">
+      <div class="pic"><img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=1000&q=85" alt="Close-up of a classic wristwatch"></div>
+      <div>
+        <h2>A shop and a workshop</h2>
+        <p>Alberto Watch Company sells watches and repairs them. Buy a new piece here, then bring it back whenever it needs care.</p>
+        <p>The sample range includes Rolex, Citizen and Bulova, vintage-style pieces and smartwatches. Please confirm stock and prices with the store.</p>
+        <a class="btn" href="#support">Talk to our team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technology tabs -->
+  <section class="tech" id="technology">
+    <div class="wrap">
+      <h2>How a watch keeps time</h2>
+      <p class="lead">Pick a type to see how it works.</p>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-p="p1">Automatic</button>
+        <button class="tab" role="tab" aria-selected="false" data-p="p2">Quartz</button>
+        <button class="tab" role="tab" aria-selected="false" data-p="p3">Smart</button>
+      </div>
+      <div class="panel show" id="p1"><b>Automatic</b>A mechanical movement wound by the motion of your wrist. It needs no battery.</div>
+      <div class="panel" id="p2"><b>Quartz</b>A battery and a quartz crystal keep very accurate time with little upkeep.</div>
+      <div class="panel" id="p3"><b>Smart</b>Notifications, activity tracking and apps that work alongside your phone.</div>
+    </div>
+  </section>
+
+  <!-- Photo gallery -->
+  <section id="gallery">
+    <div class="wrap">
+      <h2>Gallery</h2>
+      <p class="lead">A few details from the collection.</p>
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" alt="Minimal wristwatch" loading="lazy" class="tall">
+        <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=700&q=80" alt="Luxury watch" loading="lazy" class="square">
+        <img src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?auto=format&fit=crop&w=700&q=80" alt="Watch on wrist" loading="lazy" class="portrait">
+        <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80" alt="Silver watch" loading="lazy" class="square">
+        <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=700&q=80" alt="Dress watch" loading="lazy" class="tall">
+        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=700&q=80" alt="Smartwatch" loading="lazy" class="square">
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer support and enquiry form -->
+  <section class="support" id="support">
+    <div class="wrap">
+      <h2>Customer support</h2>
+      <p class="lead">Questions about a watch, a repair or an order? Write to us or visit.</p>
+      <div class="support-grid">
+        <div>
+          <h3>Visit or contact us</h3>
+          <p><strong>Address:</strong> Add your street address, city and country</p>
+          <p><strong>Phone:</strong> <a href="tel:+920000000000">+92 000 0000000</a></p>
+          <p><strong>Email:</strong> <a href="mailto:info@albertowatches.example">info@albertowatches.example</a></p>
+          <p><strong>Hours:</strong> Monday to Saturday, 10:00 AM to 7:00 PM</p>
+          <p class="small">Replace these sample details with your real business information before publishing.</p>
+        </div>
+        <div class="form-card">
+          <h3>Send an enquiry</h3>
+          <form class="contact-form" id="contactForm">
+            <input id="customerName" placeholder="Your name" aria-label="Your name" required>
+            <input id="customerEmail" type="email" placeholder="Email address" aria-label="Email address" required>
+            <textarea id="customerMessage" placeholder="How can we help?" aria-label="Message" required></textarea>
+            <button class="btn" type="submit">Prepare email</button>
+            <p id="notice" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="f-grid">
+    <div><b>Alberto Watch Company</b><p>New, vintage and smart watches, plus repairs you can trust.</p></div>
+    <div><b>Shop</b><a href="#watches">All watches</a><a href="#watches" data-filter="Men">Men</a><a href="#watches" data-filter="Women">Women</a><a href="#watches" data-filter="Smartwatch">Smartwatches</a></div>
+    <div><b>Company</b><a href="#about">About us</a><a href="#technology">Technology</a><a href="#gallery">Gallery</a><a href="#support">Contact us</a></div>
+  </div>
+  <div class="copy">&copy; <span id="year"></span> Alberto Watch Company. Demo website.</div>
+</footer>
+
+<!-- Pop-up window shown when you click "Details" on a watch -->
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="close" id="closeModal" aria-label="Close details">&times;</button>
+    <img id="modalImage" src="" alt="">
+    <div class="modal-copy">
+      <div class="product-tag" id="modalCategory"></div>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDescription"></p>
+      <p><strong>Price:</strong> <span id="modalPrice"></span></p>
+      <p class="small">Sample listing. Confirm availability, specifications and final price with the store.</p>
+      <a class="btn" href="#support" id="enquireBtn">Enquire about this watch</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ------------------------------------------------------------
+  // 1. Watch data. To add or change a watch, edit this list.
+  //
+  //    To use your own photo of a watch, put the file in an "images" folder
+  //    next to this page and change the image line, for example:
+  //    image: "images/oyster-classic.jpg"
+  // ------------------------------------------------------------
+  const products = [
+    {
+      name: "Oyster Classic",
+      brand: "Rolex",
+      category: "Men",
+      price: "PKR 1,250,000",
+      description: "A refined automatic watch with a timeless profile.",
+      tag: "Best Seller",
+      image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      name: "Eco-Drive Silver",
+      brand: "Citizen",
+      category: "Men",
+      price: "PKR 95,000",
+      description: "A versatile everyday watch with clean, modern lines.",
+      tag: "",
+      image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      name: "Classic Petite",
+      brand: "Bulova",
+      category: "Women",
+      price: "PKR 78,000",
+      description: "A small dress watch with a delicate, polished finish.",
+      tag: "Best Seller",
+      image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      name: "Heritage Gold",
+      brand: "Alberto Vintage",
+      category: "Vintage",
+      price: "PKR 62,000",
+      description: "A vintage-style design for people who like classic details.",
+      tag: "",
+      image: "https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      name: "Galaxy Connected",
+      brand: "Samsung",
+      category: "Smartwatch",
+      price: "PKR 89,000",
+      description: "A connected watch for notifications and daily activity.",
+      tag: "Best Seller",
+      image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      name: "Apple Watch Style",
+      brand: "Apple",
+      category: "Smartwatch",
+      price: "PKR 115,000",
+      description: "A modern smartwatch with helpful connected features.",
+      tag: "",
+      image: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      name: "Chronograph Sport",
+      brand: "Bulova",
+      category: "Men",
+      price: "PKR 135,000",
+      description: "A sporty chronograph-style watch with a confident wrist presence.",
+      tag: "",
+      image: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      name: "Rose Elegance",
+      brand: "Citizen",
+      category: "Women",
+      price: "PKR 82,000",
+      description: "A graceful watch for everyday wear and special occasions.",
+      tag: "",
+      image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80"
+    }
+  ];
+
+  // ------------------------------------------------------------
+  // 2. Grab the page elements we need
+  // ------------------------------------------------------------
+  const productGrid = document.getElementById("productGrid");
+  const searchBox = document.getElementById("search");
+
+  const modal = document.getElementById("productModal");
+  const modalImage = document.getElementById("modalImage");
+  const modalCategory = document.getElementById("modalCategory");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalDescription = document.getElementById("modalDescription");
+  const modalPrice = document.getElementById("modalPrice");
+  const closeModalButton = document.getElementById("closeModal");
+  const enquireButton = document.getElementById("enquireBtn");
+
+  const sidebar = document.getElementById("sidebar");
+  const menuButton = document.getElementById("menuBtn");
+  const menuLinks = Array.from(document.querySelectorAll("#mainNav a"));
+
+  const contactForm = document.getElementById("contactForm");
+  const nameInput = document.getElementById("customerName");
+  const emailInput = document.getElementById("customerEmail");
+  const messageInput = document.getElementById("customerMessage");
+  const notice = document.getElementById("notice");
+
+  // The category currently selected (All, Men, Women, Vintage, Smartwatch, Best Seller)
+  let activeFilter = "All";
+
+  // ------------------------------------------------------------
+  // 3. Show the watches (respects the filter and the search box)
+  // ------------------------------------------------------------
+  function watchMatchesFilter(watch) {
+    if (activeFilter === "All") return true;
+    if (activeFilter === "Best Seller") return watch.tag === "Best Seller";
+    return watch.category === activeFilter;
+  }
+
+  function watchMatchesSearch(watch, searchText) {
+    const searchableText = [watch.name, watch.brand, watch.category].join(" ").toLowerCase();
+    return searchableText.includes(searchText);
+  }
+
+  function buildWatchCard(watch) {
+    return `
+      <article class="product">
+        <img src="${watch.image}" alt="${watch.brand} ${watch.name}" loading="lazy">
+        <div class="product-info">
+          <div class="product-tag">${watch.tag || watch.category}</div>
+          <h3>${watch.name}</h3>
+          <p>${watch.brand}. ${watch.description}</p>
+          <div class="product-bottom">
+            <span class="price">${watch.price}</span>
+            <button class="details-btn" data-name="${watch.name}">Details</button>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function showWatches() {
+    const searchText = searchBox.value.trim().toLowerCase();
+
+    const visibleWatches = products.filter(function (watch) {
+      return watchMatchesFilter(watch) && watchMatchesSearch(watch, searchText);
+    });
+
+    if (visibleWatches.length === 0) {
+      productGrid.innerHTML = '<p class="empty">No watches match that search. Try another word or category.</p>';
+      return;
+    }
+
+    productGrid.innerHTML = visibleWatches.map(buildWatchCard).join("");
+
+    // Each "Details" button opens the pop-up for its watch
+    productGrid.querySelectorAll(".details-btn").forEach(function (button) {
+      button.addEventListener("click", function () {
+        openWatchPopup(button.dataset.name);
+      });
+    });
+  }
+
+  function setFilter(filterName) {
+    activeFilter = filterName;
+
+    // Highlight the matching filter button
+    document.querySelectorAll(".filter-btn[data-filter]").forEach(function (button) {
+      button.classList.toggle("active", button.dataset.filter === filterName);
+    });
+
+    showWatches();
+  }
+
+  // Any link or button with a data-filter attribute changes the category
+  document.querySelectorAll("[data-filter]").forEach(function (element) {
+    element.addEventListener("click", function () {
+      setFilter(element.dataset.filter);
+    });
+  });
+
+  searchBox.addEventListener("input", showWatches);
+
+  // ------------------------------------------------------------
+  // 4. Watch details pop-up
+  // ------------------------------------------------------------
+  function openWatchPopup(watchName) {
+    const watch = products.find(function (item) {
+      return item.name === watchName;
+    });
+    if (!watch) return;
+
+    modalImage.src = watch.image.replace("w=600", "w=900");   // larger photo
+    modalImage.alt = watch.brand + " " + watch.name;
+    modalCategory.textContent = watch.brand + ", " + watch.category;
+    modalTitle.textContent = watch.name;
+    modalDescription.textContent = watch.description;
+    modalPrice.textContent = watch.price;
+
+    modal.classList.add("show");
+    document.body.style.overflow = "hidden";   // stop the page scrolling behind the pop-up
+    closeModalButton.focus();
+  }
+
+  function closePopup() {
+    modal.classList.remove("show");
+    document.body.style.overflow = "";
+  }
+
+  closeModalButton.addEventListener("click", closePopup);
+  enquireButton.addEventListener("click", closePopup);
+
+  // Click outside the box to close
+  modal.addEventListener("click", function (event) {
+    if (event.target === modal) closePopup();
+  });
+
+  // Escape key closes it too
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closePopup();
+  });
+
+  // ------------------------------------------------------------
+  // 5. Technology tabs
+  // ------------------------------------------------------------
+  const tabs = document.querySelectorAll(".tab");
+  const panels = document.querySelectorAll(".panel");
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      tabs.forEach(function (other) {
+        other.setAttribute("aria-selected", other === tab);
+      });
+      panels.forEach(function (panel) {
+        panel.classList.toggle("show", panel.id === tab.dataset.p);
+      });
+    });
+  });
+
+  // ------------------------------------------------------------
+  // 6. Menu on phones (slides in from the left)
+  // ------------------------------------------------------------
+  function closeMenu() {
+    sidebar.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.textContent = "Menu";
+  }
+
+  menuButton.addEventListener("click", function () {
+    const isOpen = sidebar.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", isOpen);
+    menuButton.textContent = isOpen ? "Close" : "Menu";
+  });
+
+  // Close the menu after choosing a link
+  menuLinks.forEach(function (link) {
+    link.addEventListener("click", closeMenu);
+  });
+
+  // ------------------------------------------------------------
+  // 7. Highlight the menu link for the section you are viewing
+  // ------------------------------------------------------------
+  const sectionLinks = {
+    home: "#home",
+    watches: "#watches",
+    about: "#about",
+    gallery: "#gallery",
+    support: "#support"
+  };
+
+  const sectionObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      const link = sectionLinks[entry.target.id];
+      if (!entry.isIntersecting || !link) return;
+
+      menuLinks.forEach(function (item) {
+        item.classList.remove("on");
+      });
+
+      let linkToHighlight;
+      if (link === "#watches") {
+        // In the watch section, highlight the category that is selected
+        linkToHighlight =
+          menuLinks.find(function (item) { return item.dataset.filter === activeFilter; }) ||
+          menuLinks.find(function (item) { return item.getAttribute("href") === link; });
+      } else {
+        linkToHighlight = menuLinks.find(function (item) { return item.getAttribute("href") === link; });
+      }
+
+      if (linkToHighlight) linkToHighlight.classList.add("on");
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+
+  Object.keys(sectionLinks).forEach(function (id) {
+    sectionObserver.observe(document.getElementById(id));
+  });
+
+  // ------------------------------------------------------------
+  // 8. Enquiry form: opens the visitor's email app with the message filled in
+  // ------------------------------------------------------------
+  contactForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const message = messageInput.value.trim();
+
+    const subject = encodeURIComponent("Website enquiry from " + name);
+    const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\n" + message);
+
+    notice.textContent = "Opening your email app. Send the message there to finish.";
+    window.location.href = "mailto:info@albertowatches.example?subject=" + subject + "&body=" + body;
+  });
+
+  // ------------------------------------------------------------
+  // 9. Backup watch picture
+  //    If a photo cannot load (no internet, blocked link, wrong file name),
+  //    this drawn watch is shown instead, so there is never an empty box.
+  // ------------------------------------------------------------
+  const backupWatchPicture = "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">' +
+      '<rect width="400" height="400" fill="#dfe3ea"/>' +
+      '<rect x="160" y="0" width="80" height="400" fill="#0c1a3a"/>' +
+      '<circle cx="200" cy="200" r="120" fill="#0c1a3a"/>' +
+      '<circle cx="200" cy="200" r="104" fill="#f4f6f9"/>' +
+      '<g stroke="#0c1a3a" stroke-width="5" stroke-linecap="round">' +
+        '<line x1="200" y1="110" x2="200" y2="124"/><line x1="200" y1="276" x2="200" y2="290"/>' +
+        '<line x1="110" y1="200" x2="124" y2="200"/><line x1="276" y1="200" x2="290" y2="200"/>' +
+      '</g>' +
+      '<line x1="200" y1="200" x2="200" y2="140" stroke="#0c1a3a" stroke-width="8" stroke-linecap="round"/>' +
+      '<line x1="200" y1="200" x2="245" y2="225" stroke="#0c1a3a" stroke-width="6" stroke-linecap="round"/>' +
+      '<line x1="200" y1="215" x2="170" y2="150" stroke="#0b7a6e" stroke-width="3"/>' +
+      '<circle cx="200" cy="200" r="7" fill="#0b7a6e"/>' +
+    '</svg>'
+  );
+
+  // The "error" event does not bubble, so we listen in the capture phase
+  document.addEventListener("error", function (event) {
+    const picture = event.target;
+    if (picture.tagName !== "IMG" || picture.src === backupWatchPicture) return;
+    picture.src = backupWatchPicture;
+  }, true);
+
+  // ------------------------------------------------------------
+  // 10. Footer year, and first display of the watches
+  // ------------------------------------------------------------
+  document.getElementById("year").textContent = new Date().getFullYear();
+  showWatches();
+</script>
+</body>
+</html>
